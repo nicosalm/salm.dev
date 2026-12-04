@@ -3,7 +3,7 @@
     --down: #cf222e;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
     :root {
         --up: #23c552;
         --down: #f84f31;
