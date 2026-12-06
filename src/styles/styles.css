@@ -30,6 +30,30 @@
     src: url("/assets/fonts/public-sans.woff2") format("woff2-variations");
 }
 
+@font-face {
+    font-family: "Intel One Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/intel-one-mono-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Intel One Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/intel-one-mono-italic.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Intel One Mono";
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("/assets/fonts/intel-one-mono-bold.woff2") format("woff2");
+}
+
 html {
     scrollbar-gutter: stable;
     color-scheme: light dark;
@@ -64,13 +88,16 @@ html {
     --font-ui:
         "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
         "Helvetica Neue", sans-serif;
-    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --font-mono:
+        "Intel One Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono",
+        monospace;
 
     --fs: 1rem;
     --fs-small: 0.85rem;
     --fs-xsmall: 0.78rem;
     --fs-code: 0.875rem;
     --lh: 1.6;
+    --block-gap: 0.9rem;
 
     --icon-sep: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M5 .9 8.3 5 5 9.1 1.7 5Z' fill='%23000'/></svg>");
 
@@ -206,7 +233,7 @@ h4 {
 }
 
 p {
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--block-gap);
     text-wrap: pretty;
 }
 
@@ -223,7 +250,7 @@ abbr[data-tip] {
 
 ul,
 ol {
-    margin: 0.4rem 0;
+    margin: 0 0 var(--block-gap);
     padding-left: 1.5rem;
 }
 
@@ -237,6 +264,8 @@ code {
     padding: 0.1em 0.35em;
     background: var(--code-bg);
     border-radius: var(--radius);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .code-wrap {
@@ -431,7 +460,7 @@ th {
 }
 
 blockquote {
-    margin: 0.5rem 0;
+    margin: 0 0 var(--block-gap);
     padding: 0.1rem 0 0.1rem 1rem;
     border-left: 2px solid var(--border);
     font-style: italic;
@@ -516,7 +545,7 @@ figure.float-right figcaption {
 }
 
 .about-photo img {
-    aspect-ratio: 11 / 15;
+    aspect-ratio: 32 / 45;
     object-fit: cover;
 }
 
@@ -610,6 +639,10 @@ footer {
 footer a,
 footer a:visited {
     color: var(--text-secondary);
+}
+
+footer p {
+    margin-bottom: 0.6rem;
 }
 
 footer p:last-child {
@@ -1097,12 +1130,11 @@ sup.fnref {
 
 a.fnref,
 .fnref a {
-    display: inline-block;
-    padding: 0 0.5rem;
+    padding: 0.2rem 0.5rem;
     margin-left: 0.15rem;
     font-family: var(--font-ui);
     font-size: var(--fs-xsmall);
-    line-height: 1.3rem;
+    line-height: 1;
 }
 
 .footnote {
