@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 
-const [gitHash, gitDate] = execSync('git log -1 --format="%h %cI"').toString().trim().split(" ");
+const [gitHash, gitDate, gitDay] = execSync('git log -1 --format="%h %cI %cs"').toString().trim().split(" ");
 
 const email = "nico@salm.dev";
 const topics = "computing, history, and life";
@@ -14,6 +14,7 @@ export default {
     git: {
         hash: gitHash,
         date: gitDate,
+        day: gitDay,
         url: `https://github.com/nicosalm/salm.dev/commit/${gitHash}`,
     },
 };

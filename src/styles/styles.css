@@ -1224,6 +1224,7 @@ a.fnref,
     width: 88px;
     height: 31px;
     margin: 0;
+    image-rendering: pixelated;
 }
 
 .skip-link {
