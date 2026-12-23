@@ -20,7 +20,6 @@ worker keeps serving it for up to a day while it refreshes in the
 background. It expects `UPDOWNIO_KEY`, `RYBBIT_API_KEY`, and
 `CF_API_TOKEN` to be set as secrets with `wrangler secret put`.
 
-Every push to `main` builds the site, deploys a preview
-to salm-dev-preview.nicosalm.workers.dev, and then publishes to GitHub
-Pages. The worker is only redeployed when something under `worker/`
-has changed.
+Every push to `main` builds the site and publishes it to GitHub Pages.
+The worker is only redeployed when something under `worker/` has
+changed.

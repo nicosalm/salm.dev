@@ -155,7 +155,7 @@ function updownHeaders(env: Env) {
     return { "X-API-KEY": env.UPDOWNIO_KEY, "Accept-Encoding": "gzip" };
 }
 
-const ALLOWED_ORIGINS = ["https://salm.dev", "https://salm-dev-preview.nicosalm.workers.dev", "http://localhost:8080"];
+const ALLOWED_ORIGINS = ["https://salm.dev", "http://localhost:8080"];
 const STALE_HEADER = "X-Stale";
 const FRESH_UNTIL_HEADER = "X-Fresh-Until";
 
