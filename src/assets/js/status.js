@@ -91,10 +91,14 @@
         return `<p class="text-muted text-small">${text}</p>`;
     }
 
-    function hostLabel(url) {
+    function urlLabel(url) {
         return String(url)
             .replace(/^https?:\/\//, "")
             .replace(/\/$/, "");
+    }
+
+    function hostLabel(url) {
+        return urlLabel(url).split("/")[0];
     }
 
     function renderServices(checks) {
@@ -107,7 +111,7 @@
     }
 
     function renderRenewal(checks) {
-        const site = checks.filter((c) => hostLabel(c.url) === "salm.dev")[0];
+        const site = checks.filter((c) => urlLabel(c.url) === "salm.dev")[0];
         const days = site?.domain ? site.domain.remaining_days : null;
         if (!renews || days == null) return;
         renews.textContent = days > 0 ? `renews in ${days}d` : "expired";
@@ -130,7 +134,7 @@
     function serviceRow(c) {
         const up = !c.down;
         const dot = `<span class="status-dot ${up ? "up" : "down"}" title="${up ? "up" : "down"}"></span>`;
-        const link = `<a href="${esc(c.url)}" target="_blank">${esc(c.alias || hostLabel(c.url))}</a>`;
+        const link = `<a href="${esc(c.url)}" target="_blank" data-full="${esc(urlLabel(c.url))}">${esc(c.alias || hostLabel(c.url))}</a>`;
         const uptime = c.uptime != null ? `${c.uptime.toFixed(2)}%` : "-";
         let html = statRow(dot + link, uptime);
         if (!up) {
@@ -152,7 +156,7 @@
               : "ongoing";
         const error = d.error ? `${SEP}<span class="dim">${errorLabel(d.error)}</span>` : "";
         return statRow(
-            esc(hostLabel(d.check)),
+            `<span class="stat-name" data-full="${esc(urlLabel(d.check))}">${esc(hostLabel(d.check))}</span>`,
             `<span class="dim">${date}</span>${SEP}${length}${error}`,
             "stat-row-wrap",
         );
@@ -241,7 +245,8 @@
 
     function tipTruncated() {
         document.querySelectorAll(".panel .stat-label > a, .panel .stat-name").forEach((el) => {
-            if (el.scrollWidth > el.clientWidth) el.dataset.tip = el.textContent;
+            const full = el.dataset.full || el.textContent;
+            if (full !== el.textContent || el.scrollWidth > el.clientWidth) el.dataset.tip = full;
             else delete el.dataset.tip;
         });
     }
